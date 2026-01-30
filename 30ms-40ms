@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>延迟跳小人</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        #jumpBtn {
+            width: 200px;
+            height: 80px;
+            font-size: 24px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 100px;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        #jumpBtn:disabled {
+            background-color: #90a4ae;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+        #jumpBtn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        #man {
+            width: 80px;
+            height: 80px;
+            background-color: #FFC107;
+            border-radius: 50% 50% 30% 30%;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        #man::before, #man::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+        #man::before {
+            left: 20px;
+        }
+        #man::after {
+            right: 20px;
+        }
+        .jump {
+            transform: translateY(-50px);
+        }
+        #tip {
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <button id="jumpBtn">点击让我跳</button>
+    <div id="man"></div>
+    <div id="tip">点击后延迟30-40ms跳起（模拟网络延迟）</div>
+
+    <script>
+        const jumpBtn = document.getElementById('jumpBtn');
+        const man = document.getElementById('man');
+
+        jumpBtn.addEventListener('click', () => {
+            jumpBtn.disabled = true;
+            // 核心修改：30-40ms随机延迟（原来的50-60ms替换成这个）
+            const delay = Math.floor(Math.random() * 11) + 30; 
+            setTimeout(() => {
+                man.classList.add('jump');
+                setTimeout(() => {
+                    man.classList.remove('jump');
+                    jumpBtn.disabled = false;
+                }, 500);
+            }, delay);
+        });
+    </script>
+</body>
+</html>
